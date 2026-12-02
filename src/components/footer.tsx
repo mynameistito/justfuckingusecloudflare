@@ -1,5 +1,5 @@
 import type React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 export const Footer: React.FC = () => (
   <footer className="border-line bg-surface border-t px-6 py-12">

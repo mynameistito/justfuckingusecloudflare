@@ -1,6 +1,6 @@
 import type React from "react";
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 
 import { Comparison } from "./components/comparison";
 import { Cta } from "./components/cta";
