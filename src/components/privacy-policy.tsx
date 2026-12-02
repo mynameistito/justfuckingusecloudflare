@@ -1,5 +1,5 @@
 import type React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 export const PrivacyPolicy: React.FC = () => (
   <div className="mx-auto max-w-4xl px-6 py-16">

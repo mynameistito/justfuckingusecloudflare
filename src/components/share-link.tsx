@@ -13,14 +13,17 @@ export const ShareLink: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
     if (copied) {
-      const timeoutId = setTimeout(() => {
+      timeoutId = setTimeout(() => {
         setCopied(false);
       }, 2000);
-      return () => {
-        clearTimeout(timeoutId);
-      };
     }
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
   }, [copied]);
 
   const handleCopyLink = async () => {

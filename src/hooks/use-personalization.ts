@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 
 /**
  * Normalizes a name by capitalizing the first letter and trimming whitespace
@@ -7,7 +7,9 @@ export const normalizeName = (name: string | null): string | null => {
   if (!name || name.trim().length === 0) {
     return null;
   }
+
   const trimmed = name.trim();
+
   return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
 };
 
