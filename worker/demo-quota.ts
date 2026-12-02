@@ -14,11 +14,13 @@ export class DemoQuota extends DurableObject<Env> {
     this.ctx.storage.sql.exec(
       "CREATE TABLE IF NOT EXISTS usage (id INTEGER PRIMARY KEY CHECK (id = 1), used INTEGER NOT NULL, reset_at INTEGER NOT NULL DEFAULT 0)"
     );
+
     const columns = [
       ...this.ctx.storage.sql.exec<{ readonly name: string }>(
         "PRAGMA table_info(usage)"
       ),
     ];
+
     if (!columns.some(({ name }) => name === "reset_at")) {
       this.ctx.storage.sql.exec(
         "ALTER TABLE usage ADD COLUMN reset_at INTEGER NOT NULL DEFAULT 0"
@@ -32,6 +34,7 @@ export class DemoQuota extends DurableObject<Env> {
     }
 
     const resetTimestamp = Date.parse(resetAt);
+
     if (!Number.isFinite(resetTimestamp) || resetTimestamp <= Date.now()) {
       throw new Error("Invalid quota reset time");
     }
@@ -40,13 +43,14 @@ export class DemoQuota extends DurableObject<Env> {
       readonly used: number;
       readonly reset_at: number;
     }>("SELECT used, reset_at FROM usage WHERE id = 1");
+
     const current =
       stored && (stored.reset_at === 0 || stored.reset_at === resetTimestamp)
         ? stored.used
         : 0;
 
     if (current >= limit) {
-      return { allowed: false, limit, resetAt, used: current };
+      return { allowed: false, used: current, limit, resetAt };
     }
 
     const used = current + 1;
