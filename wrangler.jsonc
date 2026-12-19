@@ -6,7 +6,7 @@
   "account_id": "402722ab1f598e783cd6dcdedc37e1d0",
   "main": "./worker/index.ts",
   "assets": {
-    "directory": "dist/client",
+    "directory": "src/.cloudflare/output/v1/workers/default/assets",
     "not_found_handling": "single-page-application",
     "binding": "ASSETS",
   },
