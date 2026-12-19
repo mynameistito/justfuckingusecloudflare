@@ -20,9 +20,7 @@ export default defineConfig({
     sourcemap: false,
   },
   plugins: [
-    cloudflare({
-      configPath: path.resolve(projectRoot, "wrangler.jsonc"),
-    }),
+    cloudflare(),
     tailwindcss(),
     react({
       include: "**/*.{jsx,tsx}",
