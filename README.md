@@ -48,6 +48,10 @@ The project uses Bun internally (lockfile is `bun.lock`), but any package manage
 
 </details>
 
+## Dependency maintenance
+
+The nested `minimatch` override for `eslint` pins the matcher used by ESLint to 11.0.19. The latest 10.x release allowed by ESLint 10.11.0 still triggers two Bun audit advisories. Remove the pin when ESLint accepts a patched version and the audit and lint checks pass without it.
+
 ## Project Structure
 
 ```
